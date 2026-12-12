@@ -19,6 +19,8 @@ grep -c "lyrics: '" script.js
 | `script.js` | The `songList` array, plus search, sort, and theme logic |
 | `styles.css` | Flexoki colour tokens and all layout rules |
 | `blessedAssurance.pdf` | A local chord chart, linked from one row of `songList` |
+| `docs/adr/` | Decisions the code cannot show on its own |
+| `tests/` | The check that keeps comments out of the source |
 
 ## Run it locally
 
@@ -68,13 +70,25 @@ through CSS sibling selectors on `main`. `initializeTheme` reads
 choice back to `localStorage`.
 
 Colours come from [Flexoki](https://stephango.com/flexoki). The `:root` block in
-`styles.css` defines one variable per theme value and names the Flexoki step in a
-comment beside it. Orange carries the links in both themes: `orange-600`
-(`#BC5215`) on light, `orange-400` (`#DA702C`) on dark. The two ramps are strict
-mirrors of each other, step for step. Change a colour in `:root` and nowhere
-else.
+`styles.css` defines one variable per theme value. Change a colour there and
+nowhere else.
+[ADR 0001](docs/adr/0001-theme-colours-mirror-flexoki-steps.md) names the Flexoki
+step behind each variable and explains how the light and dark themes mirror each
+other.
 
-## Comments
+## Check
+
+```bash
+node --test
+```
+
+Source files carry no comments. The check fails when a file has more comment
+lines than `tests/comment-baseline.json` allows, and an empty baseline allows
+none. Delete the comment instead. If it records a decision a reader could not
+work out from the code, write it in an ADR in `docs/adr/`. The baseline may only
+go down. The check needs only Node and git.
+
+## Comment threads
 
 Each page carries a [Giscus](https://giscus.app) thread backed by the
 Announcements discussion category of this repository. The embed is configured
